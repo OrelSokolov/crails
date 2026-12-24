@@ -1,3 +1,13 @@
 #!/bin/sh
-# CRails dev CLI wrapper (generated; points at the crails binary).
-exec "/Users/oleg/crails/bin/crails" "$@"
+# CRails dev CLI wrapper (generated). Locates the crails binary
+# without hardcoded paths: $CRAILS_BIN, else walk up to a monorepo
+# checkout with bin/crails at its root, else PATH.
+if [ -n "${CRAILS_BIN:-}" ]; then
+  exec "$CRAILS_BIN" "$@"
+fi
+dir="$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)"
+while [ "$dir" != "/" ]; do
+  [ -x "$dir/bin/crails" ] && exec "$dir/bin/crails" "$@"
+  dir="$(dirname "$dir")"
+done
+exec crails "$@"
