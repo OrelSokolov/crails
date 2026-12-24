@@ -11,6 +11,9 @@ require "active_job_cr/adapters/redis_queue"
 
 ADAPTER_NAME = ENV.fetch("ADAPTER", "pg")
 WORKERS = (ENV["WORKERS"]? || "8").to_i
+# Scratch Redis DB 13 by default; override the whole URL via REDIS_URL
+# or just the DB index via REDIS_DB.
+REDIS_URL = ENV.fetch("REDIS_URL", "redis://127.0.0.1:6379/#{ENV.fetch("REDIS_DB", "13")}")
 
 class NoopJob < ActiveJob::Base
   # NOTE: counters are constants — Crystal's class_property getter hands
@@ -40,7 +43,7 @@ ADAPTER = if ADAPTER_NAME == "pg"
   a
 else
   a = ActiveJob::RedisQueueAdapter.new(
-    url: ENV.fetch("REDIS_URL", "redis://127.0.0.1:6379/13"))
+    url: REDIS_URL)
   a.clear
   a
 end

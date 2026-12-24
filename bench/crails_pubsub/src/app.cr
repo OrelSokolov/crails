@@ -14,13 +14,16 @@ ADAPTER_NAME = ENV.fetch("ADAPTER", "pg")
 SUBS = (ENV["SUBS"]? || "10").to_i
 MSGS = (ENV["MSGS"]? || "10000").to_i
 PAYLOAD = ENV.fetch("PAYLOAD", "{\"identifier\":\"stream\",\"data\":\"{\\\"x\\\":1}\"}")
+# Scratch Redis DB 13 by default; override the whole URL via REDIS_URL
+# or just the DB index via REDIS_DB.
+REDIS_URL = ENV.fetch("REDIS_URL", "redis://127.0.0.1:6379/#{ENV.fetch("REDIS_DB", "13")}")
 
 ADAPTER = if ADAPTER_NAME == "pg"
   ActionCable::SubscriptionAdapter::PostgreSQL.connect(
     ENV.fetch("DATABASE_URL", "postgres:///crails_bench_pubsub"))
 else
   ActionCable::SubscriptionAdapter::Redis.new(
-    url: ENV.fetch("REDIS_URL", "redis://127.0.0.1:6379/13"))
+    url: REDIS_URL)
 end
 
 delivered = Atomic(Int64).new(0)

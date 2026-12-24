@@ -8,6 +8,9 @@ require "json"
 require "kiq_cr"
 
 WORKERS = (ENV["WORKERS"]? || "8").to_i
+# Scratch Redis DB 13 by default; override the whole URL via REDIS_URL
+# or just the DB index via REDIS_DB.
+REDIS_URL = ENV.fetch("REDIS_URL", "redis://127.0.0.1:6379/#{ENV.fetch("REDIS_DB", "13")}")
 
 class NoopKiqJob
   include Kiq::Job
@@ -35,7 +38,7 @@ class NoopKiqJob
 end
 
 CFG = Kiq.default_configuration
-CFG.redis = ENV.fetch("REDIS_URL", "redis://127.0.0.1:6379/13")
+CFG.redis = REDIS_URL
 CFG.concurrency = WORKERS
 CFG.logger = ::Log.for("Kiq", :error)
 
