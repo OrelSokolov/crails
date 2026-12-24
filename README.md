@@ -35,14 +35,18 @@ the whole app — views, models and the database layer — ships as one
 executable that runs as a native desktop application — a whole new
 world for desktop apps.
 
-## Installation
+## Quick Start
 
-Install with [carat](https://github.com/crystal-carat/carat) package manager to get the binary:
+Install with the [carat](https://github.com/crystal-carat/carat) package
+manager, create an app, set up the database and run the server:
 
 ```sh
 carat install OrelSokolov/crails
 crails new helloworld
+cd helloworld && crails server
 ```
+
+The app is now running at `http://localhost:3000`.
 
 ## The best performance in class
 
