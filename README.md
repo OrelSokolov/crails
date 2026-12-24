@@ -37,7 +37,7 @@ world for desktop apps.
 
 ## Quick Start
 
-Install with the [carat](https://github.com/crystal-carat/carat) package
+Install with the [carat](https://github.com/OrelSokolov/carat.cr) package
 manager, create an app, set up the database and run the server:
 
 ```sh
